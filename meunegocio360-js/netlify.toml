@@ -1,0 +1,20 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  VITE_API_BASE_URL = "/api/v1"
+
+# Repasse da API para o backend no Render: o navegador continua falando com a mesma origem
+# (RNF-103), e o cookie de refresh segue first-party com SameSite=Strict.
+[[redirects]]
+  from = "/api/*"
+  to = "https://meunegocio360-fork-lryh.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# Fallback das rotas da SPA
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
